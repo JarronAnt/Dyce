@@ -3,45 +3,76 @@ using System.Numerics;
 
 namespace VoxelWorld.World;
 
-public readonly record struct ChunkCoord(int X, int Z);
-
 public sealed class Chunk
 {
     public const int Size = 16;
 
-    public ChunkCoord Coord { get; }
+    private readonly ChunkCoord coord;
+    private readonly ColumnSample[,] blocks =
+        new ColumnSample[Size, Size];
 
-    private readonly ColumnSample[,] columns = new ColumnSample[Size, Size];
-
-    public Chunk(ChunkCoord coord)
+    public Chunk(
+        ChunkCoord coord,
+        TerrainGenerator terrain
+    )
     {
-        Coord = coord;
+        this.coord = coord;
+
+        Generate(terrain);
     }
 
-    public void Generate(TerrainGenerator terrain)
+    private void Generate(TerrainGenerator terrain)
     {
-        int originX = Coord.X * Size;
-        int originZ = Coord.Z * Size;
+        int ox = coord.X * Size;
+        int oz = coord.Z * Size;
 
         for (int x = 0; x < Size; x++)
-        for (int z = 0; z < Size; z++)
         {
-            columns[x, z] = terrain.SampleColumn(originX + x, originZ + z);
+            for (int z = 0; z < Size; z++)
+            {
+                blocks[x, z] =
+                    terrain.Sample(
+                        ox + x,
+                        oz + z
+                    );
+            }
         }
     }
 
     public void Draw()
     {
-        int originX = Coord.X * Size;
-        int originZ = Coord.Z * Size;
+        int ox = coord.X * Size;
+        int oz = coord.Z * Size;
 
         for (int x = 0; x < Size; x++)
-        for (int z = 0; z < Size; z++)
         {
-            ColumnSample sample = columns[x, z];
-            Vector3 terrainCenter = new(originX + x + 0.5f, sample.Height * 0.5f, originZ + z + 0.5f);
-            Vector3 terrainSize = new(1f, sample.Height, 1f);
-            Raylib.DrawCubeV(terrainCenter, terrainSize, sample.TopColor);
+            for (int z = 0; z < Size; z++)
+            {
+                var sample = blocks[x, z];
+
+                Vector3 pos = new(
+                    ox + x + 0.5f,
+                    sample.Height / 2f,
+                    oz + z + 0.5f
+                );
+
+                Vector3 size = new(
+                    1,
+                    sample.Height,
+                    1
+                );
+
+                Raylib.DrawCubeV(
+                    pos,
+                    size,
+                    sample.Color
+                );
+            }
         }
     }
 }
+
+public readonly record struct ChunkCoord(
+    int X,
+    int Z
+);

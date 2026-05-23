@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("VoxelWorld")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+67202b81f2502b7a5a47bc9e156583e7215e91fc")]
 [assembly: System.Reflection.AssemblyProductAttribute("VoxelWorld")]
 [assembly: System.Reflection.AssemblyTitleAttribute("VoxelWorld")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
