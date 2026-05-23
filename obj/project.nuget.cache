@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "mJhQn8mYLEk=",
+  "success": true,
+  "projectFilePath": "/Users/jarron/Desktop/Code/c-sharp/VoxelWorld/VoxelWorld.csproj",
+  "expectedPackageFiles": [
+    "/Users/jarron/.nuget/packages/raylib-cs/7.0.2/raylib-cs.7.0.2.nupkg.sha512"
+  ],
+  "logs": []
+}
